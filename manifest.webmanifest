@@ -1,0 +1,22 @@
+{
+  "name": "CalcMoM — حاسبة الملاحظات",
+  "short_name": "CalcMoM",
+  "description": "اكتب الحساب كملاحظة وتظهر النتيجة فورًا",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#EDF0F5",
+  "theme_color": "#2447D6",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "حسبة جديدة", "short_name": "جديدة", "url": "./?action=new", "icons": [{ "src": "icon-192.png", "sizes": "192x192", "type": "image/png" }] },
+    { "name": "قوالب جاهزة", "short_name": "قوالب", "url": "./?action=templates", "icons": [{ "src": "icon-192.png", "sizes": "192x192", "type": "image/png" }] }
+  ]
+}

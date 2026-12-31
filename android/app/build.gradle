@@ -1,0 +1,34 @@
+plugins { id 'com.android.application' }
+
+// ملفات التطبيق تُنسخ من جذر المستودع، فلا توجد نسختان منها
+def webOut = layout.buildDirectory.dir('webassets')
+def copyWeb = tasks.register('copyWeb', Sync) {
+    from(rootProject.file('..')) {
+        include 'index.html', 'style.css', 'app.js', 'manifest.webmanifest', 'sw.js', '*.png'
+    }
+    into webOut.map { it.dir('www') }
+}
+
+android {
+    namespace 'com.momfuture.calcmom'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'com.momfuture.calcmom'
+        minSdk 24
+        targetSdk 34
+        versionCode((System.getenv('GITHUB_RUN_NUMBER') ?: '1').toInteger())
+        versionName "0.${System.getenv('GITHUB_RUN_NUMBER') ?: '1'}"
+    }
+    sourceSets { main { assets.srcDir webOut } }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+preBuild.dependsOn copyWeb
+
+dependencies {
+    implementation 'androidx.webkit:webkit:1.12.1'
+    implementation 'androidx.core:core:1.13.1'
+}
