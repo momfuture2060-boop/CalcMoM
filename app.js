@@ -1312,6 +1312,58 @@ class App extends Component {
     });
     window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); this.installEv = e; this.schedule(); });
     window.addEventListener('appinstalled', () => { this.installEv = null; this.schedule(); });
+    this.watchKeyboard();
+  }
+
+  /* لوحة مفاتيح النظام: أثناء الكتابة نخفي لوحة الأرقام حتى لا ترتفع وتزاحم الأسطر */
+  sysTyping(el) {
+    if (!el || !el.tagName || !this.root.contains(el)) return false;
+    if (el.tagName === 'TEXTAREA') return !el.readOnly && !el.classList.contains('ex');
+    if (el.tagName === 'INPUT') return !el.readOnly && el.type !== 'file';
+    return false;
+  }
+
+  syncKeyboard() {
+    const app = this.root;
+    const vv = window.visualViewport;
+    const kb = vv ? Math.max(0, Math.round(window.innerHeight - vv.height)) : 0;
+    if (!this.sysTyping(document.activeElement) && kb < 60) {
+      app.classList.remove('kbsys');
+      app.style.removeProperty('--kb');
+      return;
+    }
+    app.classList.add('kbsys');
+    if (kb > 40) app.style.setProperty('--kb', kb + 'px');
+    else app.style.removeProperty('--kb');
+    this.revealFocus();
+  }
+
+  revealFocus() {
+    const el = document.activeElement;
+    if (!el || !this.root.contains(el)) return;
+    const box = el.closest('.sheetbox') || el.closest('[data-scroll]');
+    if (!box) return;
+    const nudge = target => {
+      const tr = target.getBoundingClientRect(), br = box.getBoundingClientRect();
+      if (tr.bottom > br.bottom - 6) box.scrollTop += Math.ceil(tr.bottom - br.bottom + 6);
+      else if (tr.top < br.top + 6) box.scrollTop -= Math.ceil(br.top - tr.top + 6);
+    };
+    const row = el.closest('.row');
+    if (row && row.getBoundingClientRect().height <= box.getBoundingClientRect().height - 12) nudge(row);
+    else nudge(el);
+  }
+
+  watchKeyboard() {
+    const sync = () => this.syncKeyboard();
+    const soon = () => { sync(); clearTimeout(this.kbTimer); this.kbTimer = setTimeout(sync, 140); setTimeout(sync, 380); };
+    document.addEventListener('focusin', soon);
+    document.addEventListener('focusout', () => { clearTimeout(this.kbTimer); this.kbTimer = setTimeout(sync, 80); });
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener('resize', sync);
+      window.visualViewport.addEventListener('scroll', sync);
+    }
+    window.addEventListener('orientationchange', () => setTimeout(sync, 250));
+    sync();
   }
 
   updateName() {

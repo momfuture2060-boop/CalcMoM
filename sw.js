@@ -1,5 +1,5 @@
 /* يخزّن ملفات التطبيق ليعمل دون إنترنت. غيّر رقم النسخة عند كل تحديث. */
-const VERSION = 'calcmom-v2';
+const VERSION = 'calcmom-v3';
 const FILES = ['./', 'index.html', 'style.css', 'app.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'maskable-512.png', 'apple-touch-icon.png', 'favicon-32.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => {

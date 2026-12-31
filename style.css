@@ -39,6 +39,9 @@ textarea.f.ex{text-align:right;font-family:var(--mono)}
 .totalbar .msg{font-size:13px;font-weight:500;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .totalbar .tot{font-family:var(--mono);font-weight:600;font-size:22px}
 .keypad{height:32%;min-height:244px;max-height:266px;flex:none;padding:8px 8px calc(10px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:repeat(5,minmax(0,1fr));gap:6px}
+/* أثناء الكتابة بلوحة مفاتيح النظام (وصف السطر، البحث) تختفي لوحة الأرقام بدل أن ترتفع وتزاحم الأسطر */
+#app.kbsys{height:calc(100% - var(--kb,0px))}
+#app.kbsys .keypad{display:none}
 .key{border-radius:10px;min-height:0;overflow:hidden;display:flex;align-items:center;justify-content:center;user-select:none;-webkit-user-select:none;font-weight:500;line-height:1.1}
 .key:active{filter:brightness(.92)}
 /* الطبقات */
